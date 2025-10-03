@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Web Server</title>
+</head>
+<body>
+  <h1>Hello from my EC2 instance!</h1>
+  <p>Private IP Address: <span id="ip"></span></p>
+  <script>
+    fetch("http://169.254.169.254/latest/meta-data/local-ipv4")
+      .then(response => response.text())
+      .then(data => { document.getElementById("ip").innerText = data; });
+  </script>
+</body>
+</html>
